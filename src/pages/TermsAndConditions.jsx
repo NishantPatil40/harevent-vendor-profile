@@ -355,16 +355,20 @@ function TermsAndConditions() {
 
       <main className="terms-main">
         <h1 className="terms-title">Terms &amp; Conditions</h1>
+        <span className="terms-title-line" />
 
         <section className="terms-layout">
           <article className="terms-content">
-            {termsSections.map((section) => (
+            {termsSections.map((section, index) => (
               <section
                 className="terms-block"
                 id={section.id}
                 key={section.id}
               >
-                <h2>{section.title}</h2>
+                <h2>
+                  <span className="terms-block-number">{index + 1}</span>
+                  {section.title}
+                </h2>
 
                 {section.blocks.map((block, blockIndex) => {
                   if (block.type === "p") {

@@ -284,16 +284,20 @@ function PrivacyPolicy() {
       <main className="privacy-main">
         {/* Simple heading */}
         <h1 className="privacy-title">Privacy Policy</h1>
+        <span className="privacy-title-line" />
 
         <section className="privacy-layout">
         <article className="privacy-content">
-          {policySections.map((section) => (
+          {policySections.map((section, index) => (
             <section
               className="privacy-block"
               id={section.id}
               key={section.id}
             >
-              <h2>{section.title}</h2>
+              <h2>
+                  <span className="privacy-block-number">{index + 1}</span>
+                  {section.title}
+                </h2>
 
               {section.blocks.map((block, blockIndex) => {
                 if (block.type === "p") {
