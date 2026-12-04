@@ -9,7 +9,7 @@ import "./TermsAndConditions.css";
    - ul   : bullet list (strings)
    - lead : bullet list with bold lead-in { lead, text }
    Use **bold** for bold text.
-   Anything written as [CONFIRM: ...] is shown
+   Anything written as [MANAGEMENT TO ...] is shown
    highlighted so you can find and fill it in.
 ========================================= */
 
@@ -20,7 +20,11 @@ const termsSections = [
     blocks: [
       {
         type: "p",
-        text: 'HarEvent is an online marketplace that helps people discover event vendors and helps vendors reach customers. It is operated by [CONFIRM: full legal name of the company] ("HarEvent", "we", "us"). These Terms are an agreement between you and HarEvent. By using our website or apps (the "Platform"), you agree to these Terms and to our Privacy Policy. If you do not agree, please do not use the Platform.',
+        text: "HAREVENT LLP (LLPIN: ADC-5723) is a Limited Liability Partnership registered with the Ministry of Corporate Affairs (MCA), under the Registrar of Companies, RoC-Nagpur. HarEvent operates an online marketplace that helps customers discover event-related services and connect with vendors. In these Terms, \"HarEvent\", \"we\", \"us\" and \"our\" refer to HAREVENT LLP.",
+      },
+      {
+        type: "p",
+        text: "These Terms are an agreement between you and HarEvent. By using our website or apps (the \"Platform\"), you agree to these Terms and to our Privacy Policy. If you do not agree, please do not use the Platform.",
       },
     ],
   },
@@ -66,7 +70,7 @@ const termsSections = [
           "Vendors are independent businesses. They are not employees, agents or partners of HarEvent.",
           "Any agreement for an event is between the customer and the vendor. HarEvent is not a party to it.",
           "We do not guarantee any vendor's availability, quality, pricing or performance.",
-          "[CONFIRM: HarEvent does not process payments on the Platform. Customers and vendors settle payments directly.]",
+          "HarEvent currently operates as a discovery and connection platform and does not process payments for vendor services through the Platform. Customers and vendors are responsible for arranging and settling payments directly between themselves. HarEvent is not responsible for payment transactions conducted outside the Platform.",
           "Please do your own checks before you hire a vendor.",
         ],
       },
@@ -102,7 +106,8 @@ const termsSections = [
           "Give accurate event details so vendors can reply properly.",
           "Enquiries and chats on HarEvent are meant for genuine event planning only.",
           "Compare quotes carefully. Ask the vendor to confirm in writing what is included, the payment schedule, and the cancellation terms before you confirm a booking.",
-          "Payments, refunds and cancellations are agreed directly with the vendor. [CONFIRM: HarEvent's role if there is a dispute].",
+          "Payments, refunds and cancellations are agreed directly with the vendor.",
+          "If a dispute arises between a customer and a vendor, both parties are encouraged to resolve the matter directly and in good faith. Customers may contact HarEvent for assistance in forwarding complaints and facilitating communication where appropriate. HarEvent may review complaints and take action within its platform responsibilities. However, HarEvent does not guarantee a resolution and is not responsible for refunds, compensation or contractual obligations between customers and vendors. This does not affect any rights available under applicable law.",
           "Please do not pay the full amount in advance, and keep receipts.",
         ],
       },
@@ -149,11 +154,11 @@ const termsSections = [
     blocks: [
       {
         type: "p",
-        text: "HarEvent offers vendor plans, such as Basic, Gold and Platinum, with different features. [CONFIRM: plan names, prices, billing period, features and what is free]. Paid plans may also be covered by additional terms shown at purchase.",
+        text: "HarEvent offers vendor plans, such as Basic, Gold and Platinum, with different features. The available vendor plans, applicable prices, billing periods, included features and any additional charges will be clearly displayed to vendors before purchase. Any free features or services will be identified separately. Vendors can review the available plans and select the option that best suits their business requirements. Paid plans may also be covered by additional terms shown at purchase.",
       },
       {
         type: "p",
-        text: "[CONFIRM: refund and cancellation terms for paid plans.]",
+        text: "Refunds and cancellations for paid vendor plans will be governed by the applicable subscription terms displayed at the time of purchase. Vendors should review the applicable refund eligibility, cancellation procedure, renewal conditions and other payment-related terms before subscribing. Any approved refund will be processed in accordance with the applicable refund policy and applicable law.",
       },
       {
         type: "p",
@@ -161,7 +166,7 @@ const termsSections = [
       },
       {
         type: "p",
-        text: "Badges, stamps or stickers shown on a profile mean only what HarEvent describes next to them. [CONFIRM: what verification, if any, is done before a badge is shown].",
+        text: "Badges, stamps or stickers shown on a profile mean only what HarEvent describes next to them. Where HarEvent displays a verification badge, the badge will indicate only the specific verification checks completed by HarEvent. Such checks may include reviewing submitted business information, contact details and supporting documents, where applicable. A verification badge does not guarantee a vendor's service quality, reliability, licensing, performance or future conduct.",
       },
     ],
   },
@@ -171,7 +176,7 @@ const termsSections = [
     blocks: [
       {
         type: "p",
-        text: "The order in which vendors appear can depend on things such as how well they match the search, location, category, completeness of the profile, responsiveness, reviews, and the vendor's plan. [CONFIRM: ranking and promotion policy]. Where paid placement affects the order, we will say so clearly.",
+        text: "Vendor listings may be displayed based on factors such as relevance to the customer's search, location, selected category, profile completeness, responsiveness, customer reviews and other applicable ranking factors. Paid subscriptions or promotional placements may influence vendor visibility where applicable. Any paid placement that affects the order of listings will be clearly identified to users. Purchasing a vendor plan does not guarantee a particular ranking or position in search results.",
       },
     ],
   },
@@ -181,7 +186,11 @@ const termsSections = [
     blocks: [
       {
         type: "p",
-        text: "Reviews are the opinions of the customers who write them. HarEvent does not endorse them. Reviews must be genuine, based on a real experience, and must not be defamatory or unlawful. Fake reviews, paid reviews and attempts to manipulate ratings are not allowed. Vendors may report a review they believe is false, and we may check it and remove it if it breaks these Terms. Vendors cannot edit reviews or reply to them. [CONFIRM: review rules, including who can review and when]. We do not remove a review only because a vendor disagrees with it.",
+        text: "Reviews are the opinions of the customers who write them. HarEvent does not endorse them. Vendors cannot edit reviews or reply to them.",
+      },
+      {
+        type: "p",
+        text: "Customers who have genuinely interacted with or received services from a vendor may submit reviews based on their actual experiences. Reviews must be honest, relevant and based on genuine interactions. Fake, misleading, paid or manipulated reviews are not permitted. HarEvent may review reported content and remove reviews that violate these Terms or applicable law. Vendors may report reviews they believe are false or inappropriate, and HarEvent may request supporting information when reviewing such complaints. Reviews will not be removed solely because a vendor disagrees with the customer's opinion.",
       },
     ],
   },
@@ -245,7 +254,7 @@ const termsSections = [
     blocks: [
       {
         type: "p",
-        text: "To the extent the law allows, HarEvent is not liable for indirect or consequential losses, such as lost profit, lost business or lost data. Our total liability to you for any claim is limited to the fees you paid to HarEvent in the 12 months before the claim, or [CONFIRM: amount] if you paid nothing. Nothing in these Terms limits liability that cannot be limited by law.",
+        text: "To the extent the law allows, HarEvent is not liable for indirect or consequential losses, such as lost profit, lost business or lost data. Our total liability to you for any claim is limited to the fees you paid to HarEvent in the 12 months before the claim. Nothing in these Terms limits liability that cannot be limited by law.",
       },
     ],
   },
@@ -265,7 +274,11 @@ const termsSections = [
     blocks: [
       {
         type: "p",
-        text: "We may suspend or end an account, or remove a listing or content, if these Terms are broken, if there is fraud or abuse, if safety is at risk, or if the law requires it. You can close your account at any time by contacting us. [CONFIRM: what happens to listings, reviews and chats when an account is closed].",
+        text: "We may suspend or end an account, or remove a listing or content, if these Terms are broken, if there is fraud or abuse, if safety is at risk, or if the law requires it. You can close your account at any time by contacting us.",
+      },
+      {
+        type: "p",
+        text: "When an account is closed, the associated vendor listing may be removed from public display. Reviews already submitted may remain visible where permitted by law and may be retained for legitimate recordkeeping, complaint handling or dispute resolution purposes. Messages and chats may be retained for a reasonable period where necessary for legal compliance, security, complaint handling or dispute resolution. Personal information will be handled in accordance with the HarEvent Privacy Policy and applicable data protection laws. Where deletion is requested, information will be deleted unless there is a lawful reason to retain it.",
       },
     ],
   },
@@ -305,7 +318,7 @@ const termsSections = [
     blocks: [
       {
         type: "p",
-        text: "These Terms are governed by the laws of India. Courts in [CONFIRM: city] will have jurisdiction over any dispute, subject to your rights under applicable consumer law.",
+        text: "These Terms are governed by the laws of India. Subject to applicable law and consumer rights, the courts at Amravati, Maharashtra, shall have jurisdiction over disputes arising out of or in connection with these Terms.",
       },
     ],
   },
@@ -316,12 +329,12 @@ const termsSections = [
       {
         type: "lead",
         items: [
-          { lead: "Company:", text: "[CONFIRM: full legal name]" },
-          { lead: "Email:", text: "[CONFIRM: email address]" },
-          { lead: "Address:", text: "[CONFIRM: registered office address]" },
+          { lead: "Company:", text: "HAREVENT LLP (LLPIN: ADC-5723)" },
+          { lead: "Email:", text: "harevent2020@gmail.com" },
+          { lead: "Registered Office:", text: "Flat No. 101, Plot No. 10, S. No. 57/2, Spandan Apartment, Konark Colony, Walgaon Road TSO, Amravati, Maharashtra – 444601, India" },
           {
             lead: "Grievance Officer:",
-            text: "[CONFIRM: name and contact details]",
+            text: "Gaytri Jaybhaye, Email: harevent2020@gmail.com, Phone: +91 7448181396",
           },
         ],
       },
@@ -329,15 +342,15 @@ const termsSections = [
   },
 ];
 
-/* Turns **bold** and [CONFIRM: ...] into styled elements */
+/* Turns **bold** and [MANAGEMENT ...] into styled elements */
 function renderText(text) {
-  const parts = text.split(/(\*\*[^*]+\*\*|\[CONFIRM:[^\]]*\])/g);
+  const parts = text.split(/(\*\*[^*]+\*\*|\[(?:CONFIRM|MANAGEMENT)[^\]]*\])/g);
 
   return parts.map((part, index) => {
     if (part.startsWith("**")) {
       return <strong key={index}>{part.slice(2, -2)}</strong>;
     }
-    if (part.startsWith("[CONFIRM:")) {
+    if (part.startsWith("[")) {
       return (
         <mark className="terms-confirm" key={index}>
           {part}

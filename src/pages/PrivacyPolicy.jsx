@@ -9,7 +9,7 @@ import "./PrivacyPolicy.css";
    - ul   : bullet list (strings)
    - lead : bullet list with bold lead-in { lead, text }
    Use **bold** for bold text.
-   Anything written as [CONFIRM: ...] is shown
+   Anything written as [MANAGEMENT TO ...] is shown
    highlighted so you can find and fill it in.
 ========================================= */
 
@@ -20,7 +20,7 @@ const policySections = [
     blocks: [
       {
         type: "p",
-        text: 'HarEvent is an online marketplace that helps people find event vendors, such as venues, decorators, caterers, photographers and entertainers, and helps vendors reach customers. HarEvent is operated by [CONFIRM: full legal name of the company]. In this policy, "HarEvent", "we", "us" and "our" mean that company.',
+        text: "This Privacy Policy applies to the services provided by HAREVENT LLP (LLPIN: ADC-5723), a Limited Liability Partnership registered with the Ministry of Corporate Affairs (MCA), under the Registrar of Companies, RoC-Nagpur. HarEvent is an online marketplace that helps people discover event vendors, compare services and connect with businesses for their event requirements. In this policy, \"HarEvent\", \"we\", \"us\" and \"our\" refer to HAREVENT LLP.",
       },
       {
         type: "p",
@@ -51,7 +51,7 @@ const policySections = [
           },
           {
             lead: "From vendors and their team members:",
-            text: "business name, contact details, WhatsApp number, categories and services, cities served, description, photos and videos, and the name and contact details of team members. [CONFIRM: any documents collected for verification, such as PAN, GST or ID proof].",
+            text: "business name, contact details, WhatsApp number, categories and services, cities served, description, photos and videos, and the name and contact details of team members. For vendor verification purposes, HarEvent may collect and review relevant business and identity documents, such as PAN, GST registration certificates, business registration documents and other supporting documents, where applicable. Such documents will be collected and processed only for verification, compliance and related legitimate business purposes.",
           },
           {
             lead: "Collected automatically:",
@@ -102,7 +102,7 @@ const policySections = [
         items: [
           {
             lead: "Vendors you contact.",
-            text: "When you send an enquiry or message, the vendor receives the details needed to respond, such as your name, event details and message. [CONFIRM: when your phone number or email becomes visible to a vendor]. Vendors handle that information under their own practices, and must use it only to respond to your enquiry.",
+            text: "When you send an enquiry or message, the vendor receives the details needed to respond, such as your name, event details and message. When a customer submits an enquiry to a vendor, HarEvent may share the contact information necessary for the vendor to respond. The customer's phone number and email address will be shared in accordance with the enquiry process and the information disclosed to the customer when submitting the enquiry. Vendors handle that information under their own practices, and must use it only to respond to your enquiry.",
           },
           {
             lead: "Service providers.",
@@ -120,7 +120,11 @@ const policySections = [
       },
       {
         type: "p",
-        text: "[CONFIRM: HarEvent does not sell personal information.] [CONFIRM: HarEvent does not currently collect payments on the platform. If this changes, add payment provider details here.]",
+        text: "HarEvent does not sell users' personal information to third parties. Personal information may be shared with selected vendors and authorised service providers only for the purposes described in this Privacy Policy or where required or permitted by applicable law.",
+      },
+      {
+        type: "p",
+        text: "HarEvent does not currently collect or process payments for vendor services through the Platform. Payments for event services are arranged directly between customers and vendors. HarEvent does not collect payment card details, banking credentials or payment information for transactions conducted directly between customers and vendors. If payment processing is introduced in the future, this Privacy Policy will be updated to explain the payment processing arrangements and relevant service providers.",
       },
     ],
   },
@@ -150,7 +154,7 @@ const policySections = [
     blocks: [
       {
         type: "p",
-        text: "We keep personal information only as long as needed for the purposes in this policy, or as the law requires. [CONFIRM: retention periods, for example how long inactive accounts, enquiries and chats are kept]. When you ask us to delete your information, we will delete it unless we must keep some of it for legal reasons, to settle a dispute or to prevent fraud.",
+        text: "We keep personal information only as long as needed for the purposes in this policy, or as the law requires. HarEvent retains personal information only for as long as necessary to fulfil the purposes for which it was collected, meet legal and regulatory requirements, resolve disputes and maintain platform security. Inactive account information, customer enquiries and customer-vendor messages will be retained in accordance with retention periods established by HarEvent. Once the relevant retention period has expired, information will be securely deleted or anonymised unless continued retention is required or permitted by law. When you ask us to delete your information, we will delete it unless we must keep some of it for legal reasons, to settle a dispute or to prevent fraud.",
       },
     ],
   },
@@ -182,7 +186,7 @@ const policySections = [
       },
       {
         type: "p",
-        text: "To make a request, write to [CONFIRM: privacy email address]. We will reply within the time the law requires.",
+        text: "To make a request, write to harevent2020@gmail.com. We will review and respond to your request within the timelines prescribed by applicable law.",
       },
     ],
   },
@@ -192,7 +196,11 @@ const policySections = [
     blocks: [
       {
         type: "p",
-        text: "We send service messages, such as enquiry and booking updates, to the contact details you give us. We send promotional messages only where you have agreed. You can opt out at any time through your account settings, the unsubscribe link, or by replying STOP where available. [CONFIRM: opt-out options on WhatsApp].",
+        text: "We send service messages, such as enquiry and booking updates, to the contact details you give us. We send promotional messages only where you have agreed. You can opt out at any time through your account settings, the unsubscribe link, or by replying STOP where available.",
+      },
+      {
+        type: "p",
+        text: "Users may opt out of promotional WhatsApp messages by replying STOP, where supported, using the available unsubscribe option or contacting HarEvent through its official communication channels. Once an opt-out request is received, HarEvent will stop sending promotional messages through the relevant channel, subject to applicable legal requirements. Essential service-related communications, such as enquiry and account updates, may continue where necessary.",
       },
     ],
   },
@@ -222,7 +230,7 @@ const policySections = [
     blocks: [
       {
         type: "p",
-        text: "Some of our service providers may store or process information outside India. [CONFIRM: hosting location]. Where this happens, we take steps to protect your information as the law requires.",
+        text: "Some of our service providers may store or process information outside India. HarEvent uses hosting and technology service providers to operate the Platform. Personal information may be stored or processed in India or other countries, depending on the locations of the service providers and their infrastructure. HarEvent takes appropriate measures to protect personal information in accordance with applicable data protection laws.",
       },
     ],
   },
@@ -247,25 +255,25 @@ const policySections = [
       {
         type: "lead",
         items: [
-          { lead: "Grievance Officer:", text: "[CONFIRM: name]" },
-          { lead: "Email:", text: "[CONFIRM: email address]" },
-          { lead: "Phone:", text: "[CONFIRM: phone number, optional]" },
-          { lead: "Address:", text: "[CONFIRM: registered office address]" },
+          { lead: "Grievance Officer:", text: "Gaytri Jaybhaye" },
+          { lead: "Email:", text: "harevent2020@gmail.com" },
+          { lead: "Phone:", text: "+91 7448181396" },
+          { lead: "Registered Office:", text: "Flat No. 101, Plot No. 10, S. No. 57/2, Spandan Apartment, Konark Colony, Walgaon Road TSO, Amravati, Maharashtra – 444601, India" },
         ],
       },
     ],
   },
 ];
 
-/* Turns **bold** and [CONFIRM: ...] into styled elements */
+/* Turns **bold** and [MANAGEMENT ...] into styled elements */
 function renderText(text) {
-  const parts = text.split(/(\*\*[^*]+\*\*|\[CONFIRM:[^\]]*\])/g);
+  const parts = text.split(/(\*\*[^*]+\*\*|\[(?:CONFIRM|MANAGEMENT)[^\]]*\])/g);
 
   return parts.map((part, index) => {
     if (part.startsWith("**")) {
       return <strong key={index}>{part.slice(2, -2)}</strong>;
     }
-    if (part.startsWith("[CONFIRM:")) {
+    if (part.startsWith("[")) {
       return (
         <mark className="privacy-confirm" key={index}>
           {part}
