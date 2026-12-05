@@ -188,6 +188,34 @@
   font-weight: 600;
 }
 
+/* Justified text on mobile, tablet and desktop */
+.privacy-page .privacy-block p,
+.privacy-page .privacy-block li {
+  text-align: justify !important;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+/* Clickable email and phone links */
+.privacy-block a {
+  color: var(--pp-pink);
+  font-weight: 500;
+  text-decoration: none;
+  word-break: break-word;
+}
+
+.privacy-block a:hover {
+  color: var(--pp-orange);
+  text-decoration: underline;
+}
+
+.privacy-page a:focus-visible {
+  outline: 2px solid var(--pp-pink);
+  outline-offset: 3px;
+}
+
 /* Placeholders you still need to fill in */
 .privacy-confirm {
   padding: 1px 6px;
@@ -222,6 +250,7 @@
 }
 
 @media (max-width: 680px) {
+
   .privacy-page {
     --pp-side: 16px;
   }
