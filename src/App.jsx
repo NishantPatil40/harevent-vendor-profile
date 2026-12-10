@@ -6,7 +6,7 @@ import About from "./pages/About";
 import Blogs from "./pages/Blogs";
 import Contact from "./pages/Contact";
 import Enquiry from "./pages/Enquiry";
-import EventCategories from "./pages/EventCategories";
+
 import EventPlanners from "./pages/EventPlanners";
 import Favorites from "./pages/Favorites";
 import Home from "./pages/Home";
@@ -21,6 +21,7 @@ import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsAndConditions from "./pages/TermsAndConditions";
 
 
+
 function App() {
   return (
     <BrowserRouter>
@@ -31,8 +32,8 @@ function App() {
         <PageTransition>
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/event-planners" element={<EventPlanners />} />
-            <Route path="/event-categories" element={<EventCategories />} />
+            
+            
             <Route path="/vendor-categories" element={<VendorCategories />} />
             <Route path="/vendor-profile" element={<VendorProfile />} />
             <Route path="/vendor-profile/:vendorId" element={<VendorProfile />} />
@@ -44,6 +45,7 @@ function App() {
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/terms" element={<TermsAndConditions />} />
             <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
+            <Route path="/event-planners" element={<EventPlanners />} />
             
             <Route
               path="/vendor-login"
