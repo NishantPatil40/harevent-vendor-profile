@@ -169,7 +169,7 @@ function BrandsAndPartners() {
   );
 
   return (
-    <section className="w-full overflow-hidden bg-white px-5 pb-8 pt-8 sm:px-8 lg:px-[4.55%] lg:pb-10">
+    <section className="w-full overflow-hidden rounded-2xl bg-gradient-to-b from-white via-[#FFFBF8] to-[#FFF7F2] px-5 pb-8 pt-8 sm:px-8 lg:px-[4.55%] lg:pb-10">
       <div className="mx-auto max-w-[1440px]">
         {/* Heading and View All Partners Button */}
         <Reveal
