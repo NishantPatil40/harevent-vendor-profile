@@ -390,6 +390,7 @@ const VENDOR_MEGA_MENU = {
 
 function Navbar({ onLoginClick }) {
   const [open, setOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const [search, setSearch] = useState("");
   const [activeMegaMenu, setActiveMegaMenu] = useState(null);
   const [activeEventTab, setActiveEventTab] = useState("weddings");
@@ -431,10 +432,22 @@ function Navbar({ onLoginClick }) {
   };
 
   useEffect(() => {
-    return () => {
-      if (timeoutRef.current) clearTimeout(timeoutRef.current);
-    };
-  }, []);
+  return () => {
+    if (timeoutRef.current) clearTimeout(timeoutRef.current);
+  };
+}, []);
+
+useEffect(() => {
+  const handleScroll = () => {
+    setIsScrolled(window.scrollY > 20);
+  };
+
+  window.addEventListener("scroll", handleScroll);
+
+  return () => {
+    window.removeEventListener("scroll", handleScroll);
+  };
+}, []);
 
   const handleSearch = (e) => {
     e.preventDefault();
@@ -504,28 +517,31 @@ function Navbar({ onLoginClick }) {
 
   return (
     <header
-      ref={navRef}
-      onMouseLeave={handleMouseLeave}
-      className="sticky top-0 z-50 w-full border-b border-[#F4E5EB] bg-white font-poppins"
-    >
-      <div className="mx-auto flex min-h-[68px] max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-6 lg:gap-4 lg:px-10">
+  ref={navRef}
+  onMouseLeave={handleMouseLeave}
+  className="sticky top-0 z-50 w-full bg-transparent font-poppins"
+>
+      <div className="mx-3 flex min-h-[68px] max-w-[1440px] items-center justify-between gap-3 rounded-2xl border border-[#F4E5EB] bg-white px-4 shadow-sm sm:px-6 lg:mx-auto lg:gap-4 lg:px-10">
         {/* Logo */}
-        <Link
-          to="/"
-          onClick={closeMenu}
-          className="flex shrink-0 items-center gap-0"
-          aria-label="HarEvent Home"
-        >
-          <img
-            src="/logoForm.jpeg"
-            alt="HarEvent Logo"
-            className="h-17 w-17 object-contain"
-          />
+      <a
+        href="/"
+        onClick={(e) => {
+          e.preventDefault();
+          window.location.href = "/";
+        }}
+        className="flex shrink-0 items-center gap-0"
+        aria-label="HarEvent Home"
+      >
+        <img
+          src="/logoForm.jpeg"
+          alt="HarEvent Logo"
+          className="h-17 w-17 object-contain"
+      />
 
-          <span className="font-playfair bg-gradient-to-r from-[#D4145A] to-[#FF7628] bg-clip-text text-[28px] font-bold leading-none text-transparent">
-            HarEvent
-          </span>
-        </Link>
+  <span className="font-playfair bg-gradient-to-r from-[#D4145A] to-[#FF7628] bg-clip-text text-[28px] font-bold leading-none text-transparent">
+    HarEvent
+  </span>
+</a>
 
         {/* Desktop Navigation */}
         <nav

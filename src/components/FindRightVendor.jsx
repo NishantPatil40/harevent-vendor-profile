@@ -133,7 +133,7 @@ function VendorPillar({ category, index, reduced }) {
       <Link
         to="/vendor-categories"
         aria-label={`Browse ${name}`}
-        className="vendor-card vendor-pillar group relative isolate block h-full overflow-hidden rounded-[22px] shadow-[0_2px_10px_rgba(71,34,52,0.08)] outline-none ring-offset-4 ring-offset-[#fef0e1] focus-visible:ring-2 focus-visible:ring-[#D4145A]"
+        className="vendor-card vendor-pillar group relative isolate block h-full overflow-hidden rounded-[22px] shadow-[0_2px_10px_rgba(71,34,52,0.08)] outline-none ring-offset-4 ring-offset-[#FFF7F2] focus-visible:ring-2 focus-visible:ring-[#D4145A]"
       >
         <VendorVisual category={category} index={index} />
 
@@ -212,7 +212,7 @@ function FindRightVendor() {
   const reduced = useMediaQuery("(prefers-reduced-motion: reduce)");
 
   return (
-    <section className="relative isolate overflow-hidden bg-[#fef0e1] px-5 pb-14 pt-12 sm:px-8 sm:pb-16 lg:px-12 lg:pb-20 lg:pt-16">
+    <section className="relative isolate overflow-hidden bg-gradient-to-b from-white via-[#FFF7F2] to-[#FFF7F2] px-5 pb-14 pt-12 sm:px-8 sm:pb-16 lg:px-12 lg:pb-20 lg:pt-16">
       {/* Ambient brand washes, counter-drifting so the section never sits still */}
       <motion.span
         aria-hidden="true"

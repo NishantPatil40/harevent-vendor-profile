@@ -1,5 +1,7 @@
+import { useEffect, useState } from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { FaWhatsapp } from "react-icons/fa";
+import { FaArrowUp } from "react-icons/fa";
 import MainAnimation, { PageTransition } from "./components/MainAnimation";
 
 import About from "./pages/About";
@@ -23,6 +25,26 @@ import TermsAndConditions from "./pages/TermsAndConditions";
 
 
 function App() {
+    const [showScrollTop, setShowScrollTop] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setShowScrollTop(window.scrollY > 300);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth",
+    });
+  };
   return (
     <BrowserRouter>
       <>
@@ -58,7 +80,16 @@ function App() {
             <Route path="*" element={<NotFound />} />
           </Routes>
         </PageTransition>
-
+          {showScrollTop && (
+          <button
+            onClick={scrollToTop}
+            aria-label="Scroll to top"
+            title="Back to top"
+            className="fixed bottom-28 right-7 z-[60] flex h-12 w-12 items-center justify-center rounded-full bg-gradient-to-r from-[#E98BAA] to-[#F3A77B] text-white shadow-lg shadow-pink-900/20 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E98BAA] max-sm:bottom-24 max-sm:right-4 motion-reduce:transition-none"
+          >
+            <FaArrowUp size={20} />
+          </button>
+        )}
         <a
           href="https://wa.me/917448181396"
           target="_blank"
