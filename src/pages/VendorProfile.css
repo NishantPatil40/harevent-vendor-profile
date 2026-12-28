@@ -205,7 +205,130 @@
 .he-view-all-photos {
   height: 90;
 
-  border: 1px solid #ead8dc;
+  border: 1px solid #ead8dc;/* Vendor profile: "Mandap" theme. Design only; markup and data are unchanged. */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
+
+.crystal-page{--plum:#2b1033;--rani:#b3125b;--gold:#f2b13c;--mist:#f6f2f7;--ink:#261a2b;--soft:#6f6075;--line:#e6dce9;--serif:"Cormorant Garamond",serif;--sans:Manrope,sans-serif;background:var(--mist);color:var(--ink);font-family:var(--sans);min-height:100vh}
+.crystal-page main :is(button,input,select,textarea){font-family:var(--sans)}
+.crystal-page main :is(button,a,input,select,textarea):focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.crystal-wrap{max-width:1320px;width:calc(100% - 48px);margin:0 auto;padding-bottom:64px}
+.crystal-breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:24px 0 18px;font-size:13px;color:var(--soft)}
+.crystal-breadcrumb a{color:var(--rani);text-decoration:none;font-weight:600}
+.crystal-breadcrumb svg{width:14px;height:14px}
+
+/* Top section */
+.vendor-profile-intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--plum);border-radius:28px;padding:16px;gap:16px;margin-bottom:36px}
+.vendor-profile-card-wrap{min-width:0;display:flex}
+.vendor-profile-card-wrap article{width:100%;border:0;border-radius:18px}
+.vendor-profile-card-wrap article>div:first-of-type{height:250px}
+.vendor-profile-card-wrap h3{font:700 24px/1.2 var(--serif);color:var(--ink)}
+.vendor-profile-card-wrap a{border-radius:10px}
+.vendor-profile-overview{padding:28px 30px;color:#fff}
+.vendor-profile-kicker{display:flex;align-items:center;gap:10px;color:var(--gold);font-size:12px;font-weight:700;margin-bottom:14px}
+.vendor-profile-line{width:36px;height:1px;background:var(--gold)}
+.vendor-profile-title-row{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.vendor-profile-title-row h1{font:700 48px/1.05 var(--serif);color:#fff;margin:0}
+.vendor-profile-title-row p{margin:8px 0 0;color:#d9c6de;font-size:14px}
+.crystal-verified{display:inline-flex;align-items:center;gap:5px;background:#e3f6ea;color:#12713f;border-radius:99px;padding:6px 12px;font-size:12px;font-weight:700}
+.vendor-profile-description{margin:20px 0 24px;color:#e8dcea;font-size:15px;line-height:1.8;max-width:65ch}
+.vendor-profile-stats{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid #ffffff26;padding:18px 0;gap:14px}
+.vendor-profile-stats span{display:block;color:#c5afcc;font-size:12px;margin-bottom:4px}
+.vendor-profile-stats b{font:700 23px var(--serif);color:var(--gold)}
+.vendor-profile-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.vendor-profile-actions button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer}
+.vendor-profile-primary{background:var(--gold);color:var(--plum);border:1px solid var(--gold)}
+.vendor-profile-secondary{background:transparent;color:#fff;border:1px solid #ffffff66}
+.vendor-profile-primary:hover{background:#ffc25a}.vendor-profile-secondary:hover{background:#ffffff14}
+.vendor-profile-meta{display:flex;gap:26px;margin-top:20px}
+.vendor-profile-meta span{display:flex;align-items:center;gap:7px}
+.vendor-profile-meta svg{color:var(--gold)}
+.vendor-profile-meta button{border:0;background:none;padding:0;color:#e8dcea;font-weight:600;font-size:13px;cursor:pointer}
+
+/* Body */
+.crystal-columns{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:30px;align-items:start}
+.crystal-left,.crystal-right{min-width:0}
+.crystal-main-photo{position:relative;height:480px;overflow:hidden;border-radius:220px 220px 20px 20px;border:6px solid #fff;margin-bottom:26px;background:#eee}
+.crystal-main-photo img{width:100%;height:100%;object-fit:cover}
+.crystal-featured{position:absolute;left:18px;bottom:18px;background:var(--plum);color:var(--gold);padding:9px 16px;border-radius:99px;font-size:12px;font-weight:700}
+.crystal-details-card,.crystal-gallery,.crystal-quote-form,.crystal-assist{background:#fff;border:1px solid var(--line);border-radius:20px}
+.crystal-tabs{display:flex;gap:6px;margin:14px;padding:6px;background:var(--mist);border-radius:14px}
+.crystal-tabs button{flex:1;border:0;background:none;padding:12px 6px;border-radius:10px;font-weight:700;font-size:14px;color:var(--soft);cursor:pointer}
+.crystal-tabs button.active{background:var(--plum);color:#fff}
+.crystal-tab-content{padding:12px 28px 30px;font-size:15px;line-height:1.75}
+.crystal-tab-content h2,.crystal-gallery h2,.crystal-assist h3{font:700 29px/1.2 var(--serif);color:var(--plum);margin:6px 0 14px}
+.crystal-tab-content h2 small{font:500 14px var(--sans);color:var(--soft)}
+.crystal-tab-content h3{font-size:16px;font-weight:800;margin:24px 0 8px}
+.crystal-tab-content p{margin:0 0 14px}
+.crystal-tab-content ol{list-style:none;padding:0;margin:14px 0}
+.crystal-tab-content li{padding:11px 0;border-bottom:1px solid var(--line)}
+.crystal-services{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.crystal-services>div{padding:20px;border-radius:14px;background:var(--mist)}
+.crystal-services span{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--plum);color:var(--gold);margin-bottom:12px}
+.crystal-services svg{width:20px}
+.crystal-services p{font-size:13px;color:var(--soft);margin:6px 0 0}
+.crystal-review-score{display:flex;align-items:center;gap:16px;padding:18px 22px;border-radius:14px;background:#fff6e4}
+.crystal-review-score strong{font:700 46px/1 var(--serif);color:var(--plum)}
+.crystal-review-score span,.crystal-review>span{color:#c98a12}
+.crystal-review-score small,.crystal-review>span{font-size:12px}
+.crystal-review{padding:18px 0;border-bottom:1px solid var(--line)}
+.crystal-review>b{display:block}.crystal-review p{margin:6px 0}
+.crystal-review small{display:flex;align-items:center;gap:5px;color:#12713f;font-size:11px}
+.crystal-red-button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--rani);color:#fff;border:0;border-radius:10px;padding:14px 22px;margin-top:18px;font-weight:700;font-size:14px;cursor:pointer}
+.crystal-red-button:hover{background:#930d4a}
+.crystal-gallery{margin-top:24px;padding:22px}
+.crystal-gallery>div{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.crystal-gallery button{height:140px;padding:0;border:0;border-radius:12px;overflow:hidden;cursor:pointer}
+.crystal-gallery img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.crystal-gallery button:hover img{transform:scale(1.06)}
+
+/* Quote form */
+.crystal-quote-sticky{position:sticky;top:20px}
+.crystal-quote-form{padding:22px;margin-bottom:18px;border-top:5px solid var(--gold)}
+.crystal-quote-form>h3{font:700 30px var(--serif);color:var(--plum);margin:0}
+.crystal-quote-vendor{font-size:12px;color:var(--soft);margin:4px 0 18px}
+.crystal-form-fields{display:grid;gap:12px}
+.crystal-quote-form label{display:block;font-size:13px;font-weight:600}
+.crystal-quote-form label>:is(input,select,textarea),.crystal-input-icon{width:100%;height:46px;margin-top:6px;padding:0 14px;border:1px solid transparent;border-radius:10px;background:var(--mist);color:var(--ink);font-size:14px}
+.crystal-quote-form textarea{height:auto!important;padding-block:11px!important;resize:vertical}
+.crystal-quote-form :is(input,select,textarea):focus,.crystal-input-icon:focus-within{border-color:var(--rani);background:#fff}
+.crystal-quote-form label small{display:block;color:#b40020;font-size:11px;margin-top:4px}
+.crystal-input-icon{display:flex;align-items:center;gap:9px}
+.crystal-input-icon input{flex:1;min-width:0;border:0;background:transparent}
+.crystal-quote-form fieldset{border:0;padding:0;margin:16px 0}
+.crystal-quote-form legend{font-size:13px;font-weight:700;margin-bottom:9px}
+.crystal-radio-row{display:flex;flex-wrap:wrap;gap:8px}
+.crystal-radio-row label{display:flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid var(--line);border-radius:99px;font-size:12px}
+.crystal-radio-row label:has(:checked){border-color:var(--rani);background:#fdeef5;color:var(--rani)}
+.crystal-radio-row input{accent-color:var(--rani)}
+.crystal-quote-form .crystal-red-button{width:100%}
+.crystal-form-safe{font-size:11px;color:var(--soft);text-align:center;margin:10px 0 0}
+.crystal-assist{padding:22px;background:var(--plum);border:0;color:#e8dcea;font-size:13px}
+.crystal-assist h3{color:#fff}
+.crystal-assist a{display:inline-flex;align-items:center;gap:6px;color:var(--gold);font-weight:700;text-decoration:none}
+
+.crystal-lightbox{position:fixed;inset:0;z-index:9999;background:#170619f2;display:grid;place-items:center;padding:35px}
+.crystal-lightbox img{max-width:95vw;max-height:85vh;object-fit:contain;border-radius:12px}
+.crystal-lightbox button{position:absolute;top:20px;right:24px;width:42px;height:42px;border:0;border-radius:50%;background:#fff;cursor:pointer}
+.crystal-notice{position:fixed;z-index:9999;left:50%;bottom:24px;transform:translateX(-50%);display:flex;align-items:center;gap:14px;background:#2b1033;color:#fff;padding:14px 18px;border-radius:12px;font:600 13px Manrope,sans-serif;width:max-content;max-width:calc(100% - 28px)}
+.crystal-notice button{border:0;background:none;color:#fff;cursor:pointer}
+
+@media(max-width:1050px){.vendor-profile-intro{grid-template-columns:1fr}.crystal-columns{grid-template-columns:minmax(0,1fr) 320px;gap:18px}.crystal-main-photo{height:400px}}
+@media(max-width:760px){
+.crystal-wrap{width:calc(100% - 24px)}
+.crystal-columns{grid-template-columns:minmax(0,1fr)}
+.crystal-quote-sticky{position:static}
+.vendor-profile-intro{padding:10px;border-radius:22px}
+.vendor-profile-overview{padding:18px 12px}
+.vendor-profile-title-row{display:block}
+.vendor-profile-title-row h1{font-size:36px}
+.crystal-verified{margin-top:12px}
+.vendor-profile-stats{grid-template-columns:1fr}
+.vendor-profile-actions button{width:100%}
+.crystal-main-photo{height:300px;border-radius:130px 130px 16px 16px}
+.crystal-tab-content{padding:10px 18px 24px;font-size:14px}
+.crystal-services{grid-template-columns:1fr}
+.crystal-gallery>div{grid-template-columns:repeat(2,1fr)}
+.crystal-assist{display:none}}
   border-radius: 10px;
 
   background: #fff;

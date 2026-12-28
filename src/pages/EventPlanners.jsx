@@ -12,27 +12,32 @@ import "./EventPlanners.css";
 /* ---------- links: change these to match your routes ---------- */
 const PLANNERS_PATH = "/vendor-categories";
 const INQUIRY_PATH = "/enquiry";
-const plannerPath = (q) => (q ? `/search?search=${encodeURIComponent(q)}` : PLANNERS_PATH);
+const plannerPath = () => PLANNERS_PATH;
 const inquiryPath = () => `${INQUIRY_PATH}?category=${encodeURIComponent("Event Planner")}`;
 
 /* ---------- photos ----------
    Put your pictures in the "public/images" folder and write the path here,
    for example "/images/wedding.jpg". Leave "" to show a pink gradient instead. */
 const IMAGES = {
-  hero: { Weddings: "", Birthdays: "", "Corporate Events": "", Anniversaries: "" },
+  hero: {
+    Weddings: "/Golden Mandap Wedding Ceremony.png",
+    Birthdays: "/Joyful Birthday Cake Celebration.png",
+    "Corporate Events": "/Corporate Summit Networking Reception.png",
+    Anniversaries: "/Romantic Anniversary Cake Cutting Celebration.png",
+  },
   planners: {
-    "Wedding & Event Planning": "",
-    "Luxury Wedding Direction": "",
-    "Social & Milestone Events": "",
-    "Production & Corporate Events": "",
+    "Wedding & Event Planning": "/Lavish Red and Gold Wedding Stage.png",
+    "Luxury Wedding Direction": "/Luxurious Ivory Floral Wedding Stage.png",
+    "Social & Milestone Events": "/Joyful Indian Family Celebration.png",
+    "Production & Corporate Events": "/Glittering Indian Wedding Dance Stage.png",
   },
   occasions: {
-    Weddings: "",
-    "Birthdays & Milestones": "",
-    "Engagements & Rokas": "",
-    "Corporate Events": "",
-    Anniversaries: "",
-    "Parties & Festive Gatherings": "",
+    Weddings: "/Golden Mandap Wedding Ceremony.png",
+    "Birthdays & Milestones": "/Joyful Birthday Cake Celebration.png",
+    "Engagements & Rokas": "/Rohan and Eisha’s Floral Engagement.png",
+    "Corporate Events": "/Corporate Summit Networking Reception.png",
+    Anniversaries: "/Romantic Anniversary Cake Cutting Celebration.png",
+    "Parties & Festive Gatherings": "/party.png",
   },
 };
 
@@ -184,7 +189,7 @@ export default function EventPlanner() {
               </ul>
               <form
                 className="ep-searchform"
-                onSubmit={(e) => { e.preventDefault(); navigate(plannerPath(query.trim() || "event planner")); }}
+                onSubmit={(e) => { e.preventDefault(); navigate(plannerPath()); }}
               >
                 <MapPin size={19} />
                 <input
@@ -242,7 +247,7 @@ export default function EventPlanner() {
                   <p className="ep-blurb">{p.blurb}</p>
                   <div className="ep-pair">
                     <Link to={inquiryPath()} className="ep-btn ep-primary sm"><Send size={13} />Send Inquiry</Link>
-                    <Link to={plannerPath(p.name)} className="ep-btn ep-ghost sm">View Profile</Link>
+                    <Link to="/vendor-profile" className="ep-btn ep-ghost sm">View Profile</Link>
                   </div>
                 </div>
               </article>

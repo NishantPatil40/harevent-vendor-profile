@@ -1,0 +1,73 @@
+/* New theme for Vendor Profile. Import AFTER VendorProfile.css. Design only. */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700;800&display=swap");
+
+.he-profile-page{--plum:#2b1033;--rani:#b3125b;--gold:#f2b13c;--mist:#f6f2f7;--line:#e6dce9;--serif:"Cormorant Garamond",serif;background:var(--mist);color:#261a2b}
+.he-profile-page .he-profile-container,
+.he-profile-page .he-profile-container :is(button,input,select,textarea),
+.he-profile-page .he-notice{font-family:Manrope,sans-serif}
+.he-profile-page .he-profile-container :is(h1,h2,.he-sidebar-card-header h3,.he-amenities h3,.he-quote-header h3,.he-contact-card h3){font-family:var(--serif);font-weight:700;color:var(--plum)}
+.he-profile-page .he-profile-container h2{font-size:28px}
+.he-profile-page .he-breadcrumb a{color:var(--rani)}
+
+/* Hero: dark details panel + arch photo */
+.he-profile-page .he-vendor-summary{background:var(--plum);border:0;border-radius:24px;color:#e8dcea}
+.he-profile-page .he-vendor-summary::before{display:none}
+.he-profile-page .he-vendor-summary h1{color:#fff;font-size:44px;line-height:1.05}
+.he-profile-page .he-small-label{color:var(--gold)}
+.he-profile-page .he-small-label span{background:var(--gold)}
+.he-profile-page .he-vendor-summary :is(.he-rating-line,.he-rating-line strong,.he-location-line,.he-feature-list div,.he-small-actions button){color:#e8dcea}
+.he-profile-page .he-vendor-summary :is(.he-location-line svg,.he-location-line button,.he-feature-list svg,.he-small-actions svg,.he-stars){color:var(--gold)}
+.he-profile-page .he-tag-row span{background:#ffffff14;border-color:#ffffff30;color:#fff}
+.he-profile-page .he-feature-list{grid-template-columns:1fr 1fr;border-color:#ffffff26}
+.he-profile-page .he-heart-button{background:transparent;border-color:#ffffff55;color:var(--gold)}
+.he-profile-page .he-vendor-summary .he-primary-action{background:var(--gold);color:var(--plum);border-radius:10px;box-shadow:none}
+.he-profile-page .he-vendor-summary .he-secondary-action{background:transparent;color:#fff;border-color:#ffffff66;border-radius:10px}
+.he-profile-page .he-main-gallery{height:480px;border:6px solid #fff;border-radius:220px 220px 20px 20px}
+.he-profile-page .he-verified-badge{top:auto;bottom:18px;background:var(--plum);color:var(--gold);border-radius:99px}
+.he-profile-page .he-verified-badge svg{color:var(--gold)}
+.he-profile-page .he-gallery-arrow{color:var(--plum)}
+.he-profile-page .he-thumbnail.active{border-color:var(--rani)}
+.he-profile-page .he-view-all-photos{height:90px;color:var(--rani);border-color:var(--line)}
+
+/* Stats strip */
+.he-profile-page .he-quick-stats{border-color:var(--line);border-radius:20px;border-top:4px solid var(--gold)}
+.he-profile-page .he-quick-stats svg{box-sizing:content-box;width:20px;height:20px;padding:10px;border-radius:50%;background:var(--plum);color:var(--gold)}
+.he-profile-page .he-quick-stats strong{font:700 22px var(--serif);color:var(--plum)}
+
+/* Tabs and cards */
+.he-profile-page .he-tabs{gap:6px;padding:8px;border-color:var(--line);border-radius:16px;margin-bottom:14px}
+.he-profile-page .he-tabs button{flex:1 0 auto;min-height:44px;border-radius:10px}
+.he-profile-page .he-tabs button.active{background:var(--plum);color:#fff}
+.he-profile-page .he-tabs button.active::after{display:none}
+.he-profile-page :is(.he-section-card,.he-sidebar-card,.he-quote-card){border:1px solid var(--line);border-radius:20px}
+.he-profile-page .he-verification-card{background:#fff6e4}
+.he-profile-page :is(.he-price-heading,.he-big-price,.he-review-big){background:var(--mist)}
+.he-profile-page :is(.he-service-card,.he-package-card,.he-amenity-grid button,.he-large-amenity-grid button){background:var(--mist);border-color:transparent}
+.he-profile-page :is(.he-service-icon,.he-package-icon,.he-large-amenity-grid span,.he-review-person>div,.he-contact-card>div){background:var(--plum);color:var(--gold);border-radius:50%}
+.he-profile-page :is(.he-text-button,.he-section-heading>button,.he-sidebar-card-header button,.he-sidebar-card-header a,.he-service-card button,.he-package-card button,.he-package-card>strong,.he-big-price strong,.he-amenity-grid button svg,.he-location-details svg){color:var(--rani)}
+.he-profile-page .he-outline-button{color:var(--rani);border-color:var(--rani)}
+.he-profile-page .he-bar span{background:var(--rani)}
+
+/* Quote form, contact, buttons */
+.he-profile-page .he-quote-header{background:var(--plum);border-bottom:5px solid var(--gold)}
+.he-profile-page .he-quote-header h3{color:#fff;font-size:30px}
+.he-profile-page .he-quote-body :is(input,select,textarea){background:var(--mist);border-color:transparent;border-radius:10px}
+.he-profile-page .he-quote-body :is(input,select,textarea):focus{border-color:var(--rani);background:#fff}
+.he-profile-page .he-input-icon svg{color:var(--rani)}
+.he-profile-page .he-main-gradient-button{background:var(--rani);border-radius:10px;box-shadow:none}
+.he-profile-page .he-contact-card{background:var(--plum);border:0;border-radius:20px}
+.he-profile-page .he-contact-card h3{color:#fff}
+.he-profile-page .he-contact-card p{color:#e8dcea}
+.he-profile-page .he-contact-card button{background:var(--gold);border-color:var(--gold);color:var(--plum);border-radius:10px}
+.he-profile-page .he-contact-card>a{color:var(--gold)}
+.he-profile-page .he-notice{background:var(--plum)}
+
+@media (min-width:901px){
+.he-profile-page .he-vendor-summary{order:-1}
+.he-profile-page .he-profile-hero{grid-template-columns:minmax(400px,.9fr) minmax(0,1.1fr)}
+}
+@media (max-width:700px){
+.he-profile-page .he-main-gallery{height:300px;border-radius:130px 130px 16px 16px}
+.he-profile-page .he-vendor-summary h1{font-size:34px}
+.he-profile-page .he-feature-list{grid-template-columns:1fr}
+}
