@@ -8,10 +8,6 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import "./Blogs.css";
 
-/* ---------- links: change these to match your routes ---------- */
-const VENDORS_PATH = "/vendor-categories";
-const ENQUIRY_PATH = "/enquiry";
-
 /* ---------- categories (shown as chips) ---------- */
 const categories = [
   { name: "Planning Tips", icon: ClipboardList },
@@ -57,16 +53,23 @@ const posts = [
 ];
 
 const heroPoints = [[BookOpen, "Expert Advice"], [Heart, "Real Events"], [Sparkles, "Latest Trends"], [ClipboardList, "Planning Guides"]];
-const collage = [["Real Event Stories", "/Golden Mandap Wedding Ceremony.png"], ["Decor Inspiration", "/Lavish Nighttime Wedding Canopy.png"], ["Planning Tips", "/Golden Meadow Wedding Photoshoot.png"]];
+const collage = [["Real Event Stories", "/Golden Mandap Wedding Ceremony.png"], ["Decor Inspiration", "/Lavish Nighttime Wedding Canopy.png"], ["Planning Tips", "/Joyful Newlywed Entrance at Reception.png"]];
 
-const [featured, ...others] = posts;
-const secondary = others.slice(0, 2);
-const trending = others.slice(2, 7);
+const topStories = posts.slice(0, 6);
+const trending = posts.slice(5, 10);
 const latest = posts.slice(-5);
 
-function Author({ post }) {
+/* Blog card: defined once, outside the page, so it is not re-created on every render */
+function BlogCard({ p, small, onOpen }) {
   return (
-    <p className="bl-author"><b>H</b>By HarEvent Team <span><Clock size={13} />{post.read}</span></p>
+    <button type="button" className={`bl-card ${small ? "small" : ""}`} onClick={() => onOpen(p.slug)}>
+      <span className="bl-img"><img src={p.image} alt="" loading="lazy" /><span className="bl-date-s">{p.date}</span></span>
+      <span className="bl-cbody">
+        <span className="bl-chip">{p.category}</span>
+        <h3>{p.title}</h3>
+        {!small && <p>{p.excerpt}</p>}
+      </span>
+    </button>
   );
 }
 
@@ -90,18 +93,6 @@ export default function Blogs() {
   const open = (slug) => setActive(slug);
   const reset = () => { setFilter("All"); setQuery(""); setShowAll(false); };
 
-  const Card = ({ p, small }) => (
-    <button type="button" className={`bl-card ${small ? "small" : ""}`} onClick={() => open(p.slug)}>
-      <span className="bl-img"><img src={p.image} alt="" loading="lazy" />{small && <span className="bl-date-s">{p.date}</span>}</span>
-      <span className="bl-cbody">
-        <span className="bl-chip">{p.category}</span>
-        <h3>{p.title}</h3>
-        {!small && <p>{p.excerpt}</p>}
-        <Author post={p} />
-      </span>
-    </button>
-  );
-
   return (
     <>
       <Navbar />
@@ -115,13 +106,6 @@ export default function Blogs() {
             <h1>{post.title}</h1>
             <p className="bl-meta"><span><CalendarDays size={14} />{post.date}</span><span><Clock size={14} />{post.read}</span></p>
             {post.body.map((t) => <p key={t} className="bl-text">{t}</p>)}
-            <div className="bl-cta bl-cta-sm">
-              <div><h2>Ready to plan your event?</h2><p>Explore vendors or send one enquiry to the ones you like.</p></div>
-              <div className="bl-cta-btns">
-                <Link to={VENDORS_PATH} className="bl-btn bl-white">Explore Vendors <ArrowRight size={16} /></Link>
-                <Link to={ENQUIRY_PATH} className="bl-cta-link">Send an enquiry →</Link>
-              </div>
-            </div>
           </article>
         ) : (
           <>
@@ -166,7 +150,7 @@ export default function Blogs() {
                   <>
                     <h2 className="bl-h">{filter === "All" ? (query.trim() ? "Search results" : "All blogs") : filter} <small>{results.length} {results.length === 1 ? "blog" : "blogs"}</small></h2>
                     {results.length ? (
-                      <div className="bl-results">{results.map((p) => <Card key={p.slug} p={p} />)}</div>
+                      <div className="bl-three">{results.map((p) => <BlogCard key={p.slug} p={p} onOpen={open} />)}</div>
                     ) : (
                       <div className="bl-empty"><Search size={22} /><h3>No blogs found</h3><p>Try another word or choose a different category.</p><button type="button" className="bl-btn bl-primary" onClick={reset}>Show all blogs</button></div>
                     )}
@@ -175,17 +159,7 @@ export default function Blogs() {
                   /* ---------- FEATURED STORIES ---------- */
                   <>
                     <h2 className="bl-h">Featured <span>Stories</span></h2>
-                    <button type="button" className="bl-feat" onClick={() => open(featured.slug)}>
-                      <span className="bl-img"><img src={featured.image} alt="" /><span className="bl-tag">Featured</span><span className="bl-date"><b>{featured.date.split(" ")[0]}</b>{featured.date.split(" ").slice(1).join(" ")}</span></span>
-                      <span className="bl-fbody">
-                        <span className="bl-chip">{featured.category}</span>
-                        <h3>{featured.title}</h3>
-                        <p>{featured.excerpt}</p>
-                        <Author post={featured} />
-                        <span className="bl-btn bl-primary">Read More</span>
-                      </span>
-                    </button>
-                    <div className="bl-two">{secondary.map((p) => <Card key={p.slug} p={p} />)}</div>
+                    <div className="bl-three">{topStories.map((p) => <BlogCard key={p.slug} p={p} onOpen={open} />)}</div>
                   </>
                 )}
               </div>
@@ -234,20 +208,9 @@ export default function Blogs() {
                   <h2 className="bl-h">Latest from the <span>Blog</span></h2>
                   <button type="button" className="bl-link" onClick={() => { setShowAll(true); window.scrollTo({ top: 0 }); }}>View All Blogs <ArrowRight size={15} /></button>
                 </div>
-                <div className="bl-five">{latest.map((p) => <Card key={p.slug} p={p} small />)}</div>
+                <div className="bl-five">{latest.map((p) => <BlogCard key={p.slug} p={p} small onOpen={open} />)}</div>
               </section>
             )}
-
-            {/* ---------- CTA ---------- */}
-            <section className="bl-wrap bl-ctawrap">
-              <div className="bl-cta">
-                <div><h2>Ready to plan your event?</h2><p>Explore vendors for every occasion, or send one enquiry to the ones you like.</p></div>
-                <div className="bl-cta-btns">
-                  <Link to={VENDORS_PATH} className="bl-btn bl-white">Explore Vendors <ArrowRight size={16} /></Link>
-                  <Link to={ENQUIRY_PATH} className="bl-cta-link">Send an enquiry →</Link>
-                </div>
-              </div>
-            </section>
           </>
         )}
       </main>

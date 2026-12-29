@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap");
 /* =========================================
    HAREVENT BLOGS PAGE
    Colours and fonts follow the site:
@@ -37,14 +38,14 @@
 .bl-points li { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 82px; color: #61515a; font-size: 12px; font-weight: 500; text-align: center; line-height: 1.3; }
 .bl-points span { display: grid; width: 52px; height: 52px; place-items: center; border-radius: 50%; background: #fff; color: var(--pink); box-shadow: 0 6px 16px rgba(212, 20, 90, .12); }
 
-/* hero collage */
-.bl-collage { position: relative; min-height: 320px; }
-.bl-polaroid { position: absolute; width: 44%; margin: 0; padding: 8px 8px 12px; border-radius: 16px; background: #fff; box-shadow: 0 16px 36px rgba(48, 35, 43, .2); }
-.bl-polaroid img { display: block; width: 100%; height: 170px; border-radius: 10px; object-fit: cover; }
-.bl-polaroid figcaption { margin-top: 8px; color: var(--ink); font: 600 12px Poppins, sans-serif; text-align: center; }
-.p0 { top: 6%; left: 2%; transform: rotate(-5deg); }
-.p1 { top: 18%; left: 30%; z-index: 2; transform: rotate(2deg); }
-.p2 { top: 2%; right: 0; transform: rotate(5deg); }
+/* hero collage: three photo cards, centre one raised, sides tilted and tucked in slightly */
+.bl-collage { display: flex; align-items: center; justify-content: center; min-height: 370px; padding: 34px 8px 20px; }
+.bl-polaroid { flex: none; width: clamp(150px, 15vw, 190px); margin: 0; padding: 9px 9px 14px; border-radius: 20px; background: #fff; box-shadow: 0 18px 40px rgba(48, 35, 43, .2); }
+.bl-polaroid img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 12px; object-fit: cover; }
+.bl-polaroid figcaption { margin-top: 8px; color: var(--ink); font: 600 21px Caveat, "Playfair Display", cursive; line-height: 1.1; text-align: center; }
+.p0 { z-index: 1; margin-right: -20px; transform: translateY(28px) rotate(-7deg); }
+.p1 { z-index: 3; transform: translateY(-16px); }
+.p2 { z-index: 2; margin-left: -20px; transform: translateY(28px) rotate(6deg); }
 
 /* categories */
 .bl-cats { padding: 22px 0; background: #fff8f5; border-bottom: 1px solid var(--line); }
@@ -135,21 +136,11 @@
 .bl-meta span { display: inline-flex; align-items: center; gap: 6px; }
 .bl-text { margin-bottom: 16px !important; color: #61515a; font-size: 16px; line-height: 1.9; }
 
-/* CTA */
-.bl-ctawrap { padding-bottom: 64px; }
-.bl-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; padding: 36px 42px; border-radius: 24px; background: linear-gradient(110deg, #bd0c50, #d80e59 50%, #f15b3b); color: #fff; }
-.bl-cta-sm { margin-top: 32px; padding: 26px 28px; }
-.bl-cta h2 { color: #fff; font-size: clamp(22px, 2.4vw, 30px); font-weight: 700; }
-.bl-cta p { max-width: 520px; margin-top: 8px; color: rgba(255, 255, 255, .95); font-size: 14px; line-height: 1.7; }
-.bl-cta-btns { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
-.bl-cta-link { color: #fff; font-size: 14px; font-weight: 500; }
-.bl-cta-link:hover { text-decoration: underline; }
-
 /* responsive */
 @media (max-width: 1100px) { .bl-five { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 960px) {
   .bl-hero-grid { grid-template-columns: 1fr; }
-  .bl-collage { min-height: 290px; }
+  .bl-collage { min-height: 360px; }
   .bl-layout { grid-template-columns: 1fr; }
   .bl-cats-row { flex-direction: column; align-items: flex-start; gap: 12px; }
   .bl-chips { width: 100%; }
@@ -160,11 +151,34 @@
   .bl-fbody { padding: 16px 6px 6px; }
   .bl-two, .bl-results { grid-template-columns: 1fr; }
   .bl-five { grid-template-columns: repeat(2, 1fr); }
-  .bl-polaroid img { height: 120px; }
-  .bl-collage { min-height: 230px; }
-  .bl-cta, .bl-cta-sm { padding: 24px 20px; }
-  .bl-cta-btns, .bl-cta-btns .bl-btn { width: 100%; }
+  .bl-polaroid { width: clamp(96px, 28vw, 150px); padding: 6px 6px 10px; border-radius: 14px; }
+  .bl-polaroid figcaption { margin-top: 6px; font-size: 15px; }
+  .bl-collage { min-height: 250px; padding: 26px 0 14px; }
+  .p0 { margin-right: -12px; } .p2 { margin-left: -12px; }
 }
 @media (max-width: 420px) { .bl-five { grid-template-columns: 1fr; } }
 @media (hover: none) { .bl-card:hover, .bl-feat:hover { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .bl-page * { transition: none !important; } }
+
+/* ---- equal-size cards ---- */
+.bl-two, .bl-results { align-items: stretch; }
+.bl-two .bl-card, .bl-results .bl-card { height: 100%; }
+.bl-card .bl-img { height: 190px; flex: none; }
+.bl-card.small .bl-img { height: 130px; }
+.bl-cbody h3, .bl-cbody p { display: -webkit-box; overflow: hidden; -webkit-box-orient: vertical; }
+.bl-cbody h3 { -webkit-line-clamp: 2; min-height: 2.6em; }
+.bl-cbody p { -webkit-line-clamp: 2; min-height: 3.3em; }
+.bl-card.small h3 { -webkit-line-clamp: 3; min-height: 3.9em; }
+
+/* featured card: text centred next to the photo, no empty gap */
+.bl-feat { align-items: stretch; }
+.bl-feat .bl-img { min-height: 260px; }
+.bl-fbody { justify-content: center; padding-right: 16px; }
+
+/* ---- one uniform grid: every blog card is the same card ---- */
+.bl-three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
+.bl-three .bl-card { height: 100%; }
+@media (max-width: 1180px) { .bl-three { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 960px) { .bl-three { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 760px) { .bl-three { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .bl-three { grid-template-columns: 1fr; } }
