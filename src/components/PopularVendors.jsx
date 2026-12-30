@@ -165,7 +165,7 @@ export default function PopularVendors() {
     /* reducedMotion="user" lets every motion prop below fall back to a
        transform-free state for visitors who ask for less animation */
     <MotionConfig reducedMotion="user">
-      <section className="bg-white px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
+      <section className="bg-gradient-to-b from-[#FFF7F2] via-[#FFFBF8] to-white px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
         <style>{`
           /* Idle Ken Burns breathing: animates transform only, so the hover
              scale utility multiplies on top of it instead of fighting it */

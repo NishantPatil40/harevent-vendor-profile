@@ -199,7 +199,7 @@ function Hero() {
 
   return (
     <main>
-      <section className="relative flex min-h-[640px] items-center justify-center bg-[#24151B] px-4 py-12 sm:min-h-[660px] lg:min-h-[calc(100svh-68px)]">
+      <section className="relative -mt-[80px] flex min-h-[640px] items-center justify-center bg-[#24151B] px-4 pt-[128px] pb-12 sm:min-h-[660px] lg:min-h-[100svh]">
         <style>{`
           /* The venue photo settles into place right as the brand intro lifts away */
           .hero-bg {

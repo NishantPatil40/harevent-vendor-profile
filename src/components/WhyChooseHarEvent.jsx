@@ -175,7 +175,7 @@ export default function WhyChooseHarEvent() {
   const { title, description, Icon } = features[active];
 
   return (
-    <section className="relative isolate w-full overflow-hidden bg-[#fef0e1] px-5 py-14 font-poppins sm:px-8 sm:py-16 lg:px-10 motion-reduce:[&_*]:transition-none">
+    <section className="relative isolate w-full overflow-hidden bg-gradient-to-b from-white via-[#FFFBF8] to-[#FFF7F2] px-5 py-14 font-poppins sm:px-8 sm:py-16 lg:px-10 motion-reduce:[&_*]:transition-none">
       <style>{`
         @property --why-angle {
           syntax: "<angle>";
@@ -313,7 +313,7 @@ export default function WhyChooseHarEvent() {
                 }}
                 whileHover={{ x: 5, transition: { duration: 0.25, ease: "easeOut" } }}
                 whileTap={{ scale: 0.985, transition: { duration: 0.12 } }}
-                className="group relative isolate flex w-full cursor-pointer items-center gap-4 rounded-[18px] px-4 py-3.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-[#D4145A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#fef0e1] sm:px-5"
+                className="group relative isolate flex w-full cursor-pointer items-center gap-4 rounded-[18px] px-4 py-3.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-[#D4145A] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF7F2] sm:px-5"
               >
                 {/* Sliding glass background - shared layout animation */}
                 {selected && (
