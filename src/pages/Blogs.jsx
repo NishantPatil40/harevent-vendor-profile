@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import {
-  ArrowLeft, ArrowRight, BookOpen, Building2, CalendarDays, Check, ChevronRight, ClipboardList,
-  Clock, Flame, Heart, Mail, PartyPopper, Palette, Search, Send, Sparkles, Wallet,
+  ArrowLeft, ArrowRight, BookOpen, Building2, CalendarDays, Check, ChevronLeft, ChevronRight, ClipboardList,
+  Clock, Flame, Heart, Lightbulb, Link2, Mail, PartyPopper, Palette, Search, Send, Sparkles, Wallet,
 } from "lucide-react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
@@ -80,6 +80,8 @@ export default function Blogs() {
   const [subscribed, setSubscribed] = useState(false);
   const [active, setActive] = useState(null);
   const [showAll, setShowAll] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => { document.title = "Blog | Event Planning Tips and Ideas | HarEvent"; }, []);
   useEffect(() => { window.scrollTo({ top: 0, behavior: "auto" }); }, [active]);
@@ -91,6 +93,33 @@ export default function Blogs() {
   }, [filter, query]);
   const post = posts.find((p) => p.slug === active);
   const open = (slug) => setActive(slug);
+  const idx = post ? posts.findIndex((p) => p.slug === post.slug) : -1;
+  const prevPost = idx > 0 ? posts[idx - 1] : null;
+  const nextPost = idx >= 0 && idx < posts.length - 1 ? posts[idx + 1] : null;
+  const related = post
+    ? posts.filter((p) => p.slug !== post.slug).sort((a, b) => (b.category === post.category) - (a.category === post.category))
+    : [];
+  const takeaways = post ? post.body.map((t) => t.split(/(?<=[.!?])\s/)[0]) : [];
+
+  useEffect(() => {
+    if (!post) return undefined;
+    const onScroll = () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [post]);
+
+  const copyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch { /* clipboard not available */ }
+  };
+  const goCategory = (name) => { setActive(null); setFilter(name); setShowAll(false); };
   const reset = () => { setFilter("All"); setQuery(""); setShowAll(false); };
 
   return (
@@ -99,14 +128,82 @@ export default function Blogs() {
       <main className="bl-page">
         {post ? (
           /* ---------- ARTICLE ---------- */
-          <article className="bl-wrap bl-article">
-            <button type="button" className="bl-back" onClick={() => setActive(null)}><ArrowLeft size={16} />Back to all blogs</button>
-            <img className="bl-hero-img" src={post.image} alt="" />
-            <span className="bl-chip">{post.category}</span>
-            <h1>{post.title}</h1>
-            <p className="bl-meta"><span><CalendarDays size={14} />{post.date}</span><span><Clock size={14} />{post.read}</span></p>
-            {post.body.map((t) => <p key={t} className="bl-text">{t}</p>)}
-          </article>
+          <>
+            <div className="bl-progress" style={{ width: `${progress}%` }} />
+
+            {/* title banner */}
+            <section className="bl-ahero">
+              <div className="bl-wrap">
+                <nav aria-label="Breadcrumb" className="bl-crumb">
+                  <Link to="/">Home</Link><ChevronRight size={15} />
+                  <button type="button" className="bl-crumb-btn" onClick={() => setActive(null)}>Blogs</button><ChevronRight size={15} />
+                  <span>{post.category}</span>
+                </nav>
+                <span className="bl-chip">{post.category}</span>
+                <h1>{post.title}</h1>
+                <p className="bl-ameta">
+                  <span><CalendarDays size={15} />{post.date}</span>
+                  <span><Clock size={15} />{post.read}</span>
+                  <span><BookOpen size={15} />By HarEvent Team</span>
+                </p>
+              </div>
+            </section>
+
+            <div className="bl-wrap bl-alayout">
+              <article className="bl-abody">
+                <img className="bl-aimg" src={post.image} alt="" />
+                <p className="bl-lede">{post.body[0]}</p>
+                {post.body.slice(1).map((t) => <p key={t} className="bl-text">{t}</p>)}
+
+                <div className="bl-take">
+                  <h3><Lightbulb size={20} />Key takeaways</h3>
+                  <ul>{takeaways.map((t) => <li key={t}><Check size={16} />{t}</li>)}</ul>
+                </div>
+
+                <div className="bl-sharerow">
+                  <span>Share this article</span>
+                  <button type="button" onClick={copyLink}>
+                    {copied ? <><Check size={15} />Link copied</> : <><Link2 size={15} />Copy link</>}
+                  </button>
+                </div>
+
+                <div className="bl-pn">
+                  {prevPost ? (
+                    <button type="button" onClick={() => open(prevPost.slug)}><small><ChevronLeft size={14} />Previous</small><b>{prevPost.title}</b></button>
+                  ) : <span />}
+                  <button type="button" className="all" onClick={() => setActive(null)}><ArrowLeft size={15} />All blogs</button>
+                  {nextPost ? (
+                    <button type="button" className="next" onClick={() => open(nextPost.slug)}><small>Next<ChevronRight size={14} /></small><b>{nextPost.title}</b></button>
+                  ) : <span />}
+                </div>
+              </article>
+
+              <aside className="bl-side">
+                <div className="bl-trend">
+                  <h3><Flame size={18} />Related Stories</h3>
+                  <ol>
+                    {related.slice(0, 5).map((p) => (
+                      <li key={p.slug}>
+                        <button type="button" onClick={() => open(p.slug)}>
+                          <img src={p.image} alt="" loading="lazy" />
+                          <span><b>{p.title}</b><small><Clock size={12} />{p.read}</small></span>
+                        </button>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+                <div className="bl-catbox">
+                  <h3>Browse by category</h3>
+                  <div>{categories.map((c) => <button key={c.name} type="button" onClick={() => goCategory(c.name)}>{c.name}</button>)}</div>
+                </div>
+              </aside>
+            </div>
+
+            <section className="bl-wrap bl-more">
+              <h2 className="bl-h">More <span>Stories</span></h2>
+              <div className="bl-three">{related.slice(5, 8).map((p) => <BlogCard key={p.slug} p={p} onOpen={open} />)}</div>
+            </section>
+          </>
         ) : (
           <>
             {/* ---------- HERO ---------- */}
