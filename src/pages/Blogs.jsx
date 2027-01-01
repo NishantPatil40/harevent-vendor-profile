@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useState } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import {
-  ArrowLeft, ArrowRight, BookOpen, Building2, CalendarDays, Check, ChevronLeft, ChevronRight, ClipboardList,
-  Clock, Flame, Heart, Lightbulb, Link2, Mail, PartyPopper, Palette, Search, Send, Sparkles, Wallet,
+  ArrowLeft, ArrowRight, BookOpen, Building2, Check, ChevronLeft, ChevronRight, ClipboardList,
+  Flame, Heart, Lightbulb, Link2, Mail, PartyPopper, Palette, Search, Send, Sparkles, Wallet,
 } from "lucide-react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
@@ -20,34 +20,34 @@ const categories = [
 
 /* ---------- posts: SAMPLE text, replace with your real blogs ---------- */
 const posts = [
-  { slug: "plan-a-dream-wedding", title: "How to Plan a Dream Wedding Step by Step", category: "Planning Tips", date: "20 Dec 2026", read: "8 min read", image: "/Golden-Hour Garden Wedding Ceremony.png",
+  { slug: "plan-a-dream-wedding", title: "How to Plan a Dream Wedding Step by Step", category: "Planning Tips", date: "20 Dec 2026", image: "/Golden-Hour Garden Wedding Ceremony.png",
     excerpt: "A simple planning guide to help you plan stress-free and enjoy your big day to the fullest.",
     body: ["Start with the date and the guest count. Almost every other decision, from the venue to the caterer, depends on these two things, so settle them first.", "Then work backwards. Book the venue and the main vendors early, shortlist decor and photography next, and leave the final details, such as seating and playlists, for the last few weeks.", "Keep one shared checklist for the family and planner so everyone knows what is done and what is pending."] },
-  { slug: "wedding-decor-trends", title: "Wedding Decor Trends You Will Love", category: "Decor Ideas", date: "17 Dec 2026", read: "6 min read", image: "/Luxurious Ivory Floral Wedding Stage.png",
+  { slug: "wedding-decor-trends", title: "Wedding Decor Trends You Will Love", category: "Decor Ideas", date: "17 Dec 2026", image: "/Luxurious Ivory Floral Wedding Stage.png",
     excerpt: "Explore stage, floral and lighting ideas that give a timeless and elegant look.",
     body: ["A clear theme makes every choice easier. Pick two or three colours and a mood, such as floral, rustic or modern, and let the stage, lighting and table setups follow it.", "Spend on the areas guests see most: the entrance, the stage and the photo spots. Fresh flowers and warm lighting can lift a space without a large budget."] },
-  { slug: "garden-wedding-story", title: "A Golden Garden Wedding to Remember", category: "Real Events", date: "14 Dec 2026", read: "7 min read", image: "/Opulent Indian Garden Wedding Mandap.png",
+  { slug: "garden-wedding-story", title: "A Golden Garden Wedding to Remember", category: "Real Events", date: "14 Dec 2026", image: "/Opulent Indian Garden Wedding Mandap.png",
     excerpt: "Step inside a garden mandap setup filled with warmth, tradition and elegance.",
     body: ["Open-air ceremonies work best when the timing follows the light. Planning the mandap, seating and aisle around the golden hour makes every photo look better.", "Plan a covered backup area and keep guests comfortable with shade, water and seating, so the day stays relaxed whatever the weather."] },
-  { slug: "stage-decor-ideas", title: "Top Stage Decor Ideas for Your Celebration", category: "Decor Ideas", date: "12 Dec 2026", read: "5 min read", image: "/Lavish Red and Gold Wedding Stage.png",
+  { slug: "stage-decor-ideas", title: "Top Stage Decor Ideas for Your Celebration", category: "Decor Ideas", date: "12 Dec 2026", image: "/Lavish Red and Gold Wedding Stage.png",
     excerpt: "Backdrops, florals and lighting ideas for a stage that guests remember.",
     body: ["Start with the backdrop. A strong focal point, such as a floral wall or draped fabric, does most of the work.", "Add lighting last. Warm lights and a few spotlights make the colours richer and help in photos and video."] },
-  { slug: "choose-the-right-venue", title: "How to Choose the Right Venue", category: "Planning Tips", date: "10 Dec 2026", read: "5 min read", image: "/Waterfront Romance Under a Floral Canopy.png",
+  { slug: "choose-the-right-venue", title: "How to Choose the Right Venue", category: "Planning Tips", date: "10 Dec 2026", image: "/Waterfront Romance Under a Floral Canopy.png",
     excerpt: "What to check on guest capacity, location, parking and rules before you book.",
     body: ["List what you need first: guest count, indoor and outdoor space, parking and rooms for family. Then shortlist venues that fit.", "Visit before you book, ask what is included, and check rules for decor, music and timings."] },
-  { slug: "budget-smart-tips", title: "Budget Smart: Tips to Save on Your Event", category: "Budget & Vendors", date: "8 Dec 2026", read: "6 min read", image: "/Golden Wedding Buffet Under Crystal Lights.png",
+  { slug: "budget-smart-tips", title: "Budget Smart: Tips to Save on Your Event", category: "Budget & Vendors", date: "8 Dec 2026", image: "/Golden Wedding Buffet Under Crystal Lights.png",
     excerpt: "Spend on what guests notice most and compare quotes the right way.",
     body: ["Set a total budget and split it by category before you talk to vendors. Keep a small reserve for extras.", "Compare quotes on what is included, not just the total, and keep all details and payment terms in writing."] },
-  { slug: "birthday-party-ideas", title: "Birthday Party Ideas for Every Age", category: "Birthdays & Parties", date: "5 Dec 2026", read: "4 min read", image: "/Joyful Birthday Cake Celebration.png",
+  { slug: "birthday-party-ideas", title: "Birthday Party Ideas for Every Age", category: "Birthdays & Parties", date: "5 Dec 2026", image: "/Joyful Birthday Cake Celebration.png",
     excerpt: "From themed kids' parties to surprise setups for milestone birthdays.",
     body: ["For children, a simple theme with a few activities usually works better than a packed schedule.", "For milestone birthdays, think about what the person enjoys: a surprise dinner, a small gathering with music, or a family get-together."] },
-  { slug: "corporate-event-basics", title: "Planning a Corporate Event That Runs Smoothly", category: "Corporate Events", date: "3 Dec 2026", read: "5 min read", image: "/Corporate Summit Networking Reception.png",
+  { slug: "corporate-event-basics", title: "Planning a Corporate Event That Runs Smoothly", category: "Corporate Events", date: "3 Dec 2026", image: "/Corporate Summit Networking Reception.png",
     excerpt: "Stage, sound, schedule and people: the basics of a well-run company event.",
     body: ["Define the purpose first, whether it is a launch, a conference or an annual day. This decides the venue and the format.", "Plan the stage, sound and lighting early, brief the host, and have someone responsible for the timeline on the day."] },
-  { slug: "questions-for-vendors", title: "Questions to Ask Before You Hire a Vendor", category: "Budget & Vendors", date: "1 Dec 2026", read: "4 min read", image: "/Elegant Banquet Table Inspection.png",
+  { slug: "questions-for-vendors", title: "Questions to Ask Before You Hire a Vendor", category: "Budget & Vendors", date: "1 Dec 2026", image: "/Elegant Banquet Table Inspection.png",
     excerpt: "Six questions that help you compare vendors fairly and avoid surprises later.",
     body: ["Ask if the vendor is free on your date, and whether they have handled events like yours. Ask to see recent work.", "Make sure you know what the quote includes, who will be on site, and what the payment and cancellation terms are."] },
-  { slug: "sangeet-night-ideas", title: "Sangeet Night Ideas to Make It Unforgettable", category: "Real Events", date: "28 Nov 2026", read: "5 min read", image: "/Glittering Indian Wedding Dance Stage.png",
+  { slug: "sangeet-night-ideas", title: "Sangeet Night Ideas to Make It Unforgettable", category: "Real Events", date: "28 Nov 2026", image: "/Glittering Indian Wedding Dance Stage.png",
     excerpt: "Stage, lights, performances and flow for a sangeet everyone enjoys.",
     body: ["Plan the order of performances and keep each one short, so the energy stays high.", "Check the sound and lighting before guests arrive, and keep a host ready to link one act to the next."] },
 ];
@@ -78,9 +78,13 @@ export default function Blogs() {
   const [query, setQuery] = useState("");
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
-  const [active, setActive] = useState(null);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const active = searchParams.get("post");
+  const setActive = (slug) => setSearchParams(slug ? { post: slug } : {});
   const [showAll, setShowAll] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [scrollTick, setScrollTick] = useState(0);
+  const listRef = useRef(null);
   const [progress, setProgress] = useState(0);
 
   useEffect(() => { document.title = "Blog | Event Planning Tips and Ideas | HarEvent"; }, []);
@@ -93,6 +97,11 @@ export default function Blogs() {
   }, [filter, query]);
   const post = posts.find((p) => p.slug === active);
   const open = (slug) => setActive(slug);
+  /* "View All" buttons: show every blog and scroll to that list (not to the top of the page) */
+  const showAllBlogs = () => { setFilter("All"); setQuery(""); setShowAll(true); setScrollTick((t) => t + 1); };
+  useEffect(() => {
+    if (scrollTick) listRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [scrollTick]);
   const idx = post ? posts.findIndex((p) => p.slug === post.slug) : -1;
   const prevPost = idx > 0 ? posts[idx - 1] : null;
   const nextPost = idx >= 0 && idx < posts.length - 1 ? posts[idx + 1] : null;
@@ -114,7 +123,7 @@ export default function Blogs() {
 
   const copyLink = async () => {
     try {
-      await navigator.clipboard.writeText(window.location.href);
+      await navigator.clipboard.writeText(`${window.location.origin}${window.location.pathname}?post=${post.slug}`);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch { /* clipboard not available */ }
@@ -134,6 +143,7 @@ export default function Blogs() {
             {/* title banner */}
             <section className="bl-ahero">
               <div className="bl-wrap">
+                <button type="button" className="bl-ameta-back bl-topback" onClick={() => setActive(null)}><ArrowLeft size={15} />Back</button>
                 <nav aria-label="Breadcrumb" className="bl-crumb">
                   <Link to="/">Home</Link><ChevronRight size={15} />
                   <button type="button" className="bl-crumb-btn" onClick={() => setActive(null)}>Blogs</button><ChevronRight size={15} />
@@ -141,11 +151,6 @@ export default function Blogs() {
                 </nav>
                 <span className="bl-chip">{post.category}</span>
                 <h1>{post.title}</h1>
-                <p className="bl-ameta">
-                  <span><CalendarDays size={15} />{post.date}</span>
-                  <span><Clock size={15} />{post.read}</span>
-                  <span><BookOpen size={15} />By HarEvent Team</span>
-                </p>
               </div>
             </section>
 
@@ -186,7 +191,7 @@ export default function Blogs() {
                       <li key={p.slug}>
                         <button type="button" onClick={() => open(p.slug)}>
                           <img src={p.image} alt="" loading="lazy" />
-                          <span><b>{p.title}</b><small><Clock size={12} />{p.read}</small></span>
+                          <span><b>{p.title}</b></span>
                         </button>
                       </li>
                     ))}
@@ -211,7 +216,6 @@ export default function Blogs() {
               <div className="bl-wrap bl-hero-grid">
                 <div>
                   <nav aria-label="Breadcrumb" className="bl-crumb"><Link to="/">Home</Link><ChevronRight size={15} /><span>Blogs</span></nav>
-                  <span className="bl-eyebrow"><i />IDEAS, TIPS &amp; INSPIRATION</span>
                   <h1>Event Ideas <span>That Inspire</span> Unforgettable Moments</h1>
                   <p className="bl-lead">Expert tips, real events, planning guides and the latest trends, all in one place.</p>
                   <ul className="bl-points">
@@ -240,7 +244,7 @@ export default function Blogs() {
               </div>
             </section>
 
-            <div className="bl-wrap bl-layout">
+            <div className="bl-wrap bl-layout" ref={listRef}>
               <div className="bl-main">
                 {filtering ? (
                   /* ---------- FILTERED RESULTS ---------- */
@@ -288,12 +292,12 @@ export default function Blogs() {
                       <li key={p.slug}>
                         <button type="button" onClick={() => open(p.slug)}>
                           <img src={p.image} alt="" loading="lazy" />
-                          <span><b>{p.title}</b><small><Clock size={12} />{p.read}</small></span>
+                          <span><b>{p.title}</b></span>
                         </button>
                       </li>
                     ))}
                   </ol>
-                  <button type="button" className="bl-viewall" onClick={() => { setFilter("All"); setQuery(""); setShowAll(true); window.scrollTo({ top: 0 }); }}>View All Trending <ArrowRight size={15} /></button>
+                  <button type="button" className="bl-viewall" onClick={showAllBlogs}>View All Trending <ArrowRight size={15} /></button>
                 </div>
               </aside>
             </div>
@@ -303,7 +307,7 @@ export default function Blogs() {
               <section className="bl-wrap bl-latest">
                 <div className="bl-latest-head">
                   <h2 className="bl-h">Latest from the <span>Blog</span></h2>
-                  <button type="button" className="bl-link" onClick={() => { setShowAll(true); window.scrollTo({ top: 0 }); }}>View All Blogs <ArrowRight size={15} /></button>
+                  <button type="button" className="bl-link" onClick={showAllBlogs}>View All Blogs <ArrowRight size={15} /></button>
                 </div>
                 <div className="bl-five">{latest.map((p) => <BlogCard key={p.slug} p={p} small onOpen={open} />)}</div>
               </section>
